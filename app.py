@@ -25,9 +25,11 @@ body:JSON.stringify({attendance:+a.value,marks:+m.value,study_hours:+s.value})})
 let d=await r.json();out.textContent=d.result+' - '+d.probability+'% pass probability (score '+d.score+')'}</script>
 </body></html>'''
 
-@app.route('/')
+# Vercel rewrites every path to /app.py, so handle GET (page) and POST (predict) there too.
+@app.route('/', methods=['GET', 'POST'])
+@app.route('/app.py', methods=['GET', 'POST'])
 def home():
-    return PAGE
+    return predict() if request.method == 'POST' else PAGE
 
 @app.route('/api/predict', methods=['POST'])
 def predict():
